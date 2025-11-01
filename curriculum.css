@@ -1,0 +1,355 @@
+:root {
+  --bg: #0b1220;
+  --card: #0f172a;
+  --card-2: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --brand: #60a5fa;
+  --brand-2: #22d3ee;
+  --accent: #a78bfa;
+  --border: #23314f;
+  --ring: #1d4ed8;
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --gap: 18px;
+  --maxw: 1120px;
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font: 500 16px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    "Helvetica Neue", Arial;
+  color: var(--text);
+  background: radial-gradient(
+      1400px 600px at 10% -10%,
+      rgba(96, 165, 250, 0.1),
+      transparent 40%
+    ),
+    radial-gradient(
+      1200px 500px at 110% 0%,
+      rgba(34, 211, 238, 0.08),
+      transparent 50%
+    ),
+    var(--bg);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== App Shell ===== */
+header.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: saturate(140%) blur(8px);
+  background: rgba(15, 23, 42, 0.6);
+  border-bottom: 1px solid var(--border);
+}
+.nav__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 220deg,
+    var(--brand),
+    var(--brand-2),
+    var(--accent)
+  );
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #0b1220;
+}
+.nav__links {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+}
+.nav__links a {
+  color: var(--muted);
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.nav__links a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 48px 0 24px;
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: linear-gradient(
+    135deg,
+    rgba(96, 165, 250, 0.18),
+    rgba(34, 211, 238, 0.14)
+  );
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  font-size: 12px;
+}
+h1 {
+  margin: 14px 0 10px;
+  font-size: clamp(28px, 6vw, 44px);
+  line-height: 1.1;
+  letter-spacing: 0.2px;
+}
+.subtitle {
+  color: var(--muted);
+  max-width: 64ch;
+}
+.ctaRow {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.02)
+  );
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+.btn--primary {
+  border-color: rgba(99, 102, 241, 0.4);
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.35),
+    rgba(34, 211, 238, 0.25)
+  );
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.heroCard {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff 0 6%, transparent 7%),
+    conic-gradient(from 140deg, var(--brand), var(--brand-2), var(--accent));
+  border: 3px solid rgba(255, 255, 255, 0.1);
+}
+.contact {
+  display: grid;
+  gap: 6px;
+}
+.contact a {
+  color: var(--muted);
+  font-size: 14px;
+}
+.contact a:hover {
+  color: var(--text);
+}
+
+/* ===== Sections ===== */
+section {
+  padding: 34px 0;
+}
+.section__title {
+  font-size: 20px;
+  letter-spacing: 0.4px;
+  margin-bottom: 14px;
+}
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* Experience */
+.xpGrid {
+  grid-template-columns: repeat(12, 1fr);
+}
+.xpItem {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+}
+.xpWhen {
+  color: var(--muted);
+  font-size: 14px;
+}
+.xpRole {
+  font-weight: 700;
+}
+.xpBullets {
+  margin: 8px 0 0 18px;
+  padding: 0;
+}
+.xpBullets li {
+  margin: 6px 0;
+}
+
+/* Skills */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  padding: 8px 10px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.02)
+  );
+  color: var(--text);
+}
+
+/* Education */
+.eduItem {
+  display: grid;
+  gap: 2px;
+}
+.eduTitle {
+  font-weight: 700;
+}
+.eduWhen {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Projects */
+.projGrid {
+  grid-template-columns: repeat(12, 1fr);
+}
+.projCard {
+  grid-column: span 12;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+}
+.projCard h4 {
+  margin: 0 0 6px;
+}
+.projCard p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  padding: 26px 0 40px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .xpItem {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .nav__links {
+    display: none;
+  }
+  .hero {
+    padding-top: 28px;
+  }
+}
+
+/* Print (one-page CV look) */
+@media print {
+  header.nav,
+  .ctaRow {
+    display: none;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .card {
+    border: none;
+    box-shadow: none;
+  }
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+}
